@@ -12,6 +12,7 @@ func main() {
 	resolvePtr := flag.String("resolve", "", "Resolve URL")
 	statsPtr := flag.String("stats", "", "Prints code, URL, visit count and creation time")
 	deletePtr := flag.String("delete", "", "Delete URL")
+	allPtr := flag.Bool("all", false, "Print all URLs")
 
 	flag.Parse()
 
@@ -50,6 +51,24 @@ func main() {
 		if err != nil {
 			fmt.Println("Error: ", err)
 			os.Exit(1)
+		}
+	}
+
+	if *allPtr {
+		links, err := loadLinks()
+		if err != nil {
+			fmt.Println("Error: ", err)
+			os.Exit(1)
+		}
+		for i := 0; i < len(links); i++ {
+			fmt.Println("Short link: ", links[i].ShortCode)
+			fmt.Println("Original URL: ", links[i].OriginalUrl)
+			fmt.Println("Visit count: ", links[i].VisitCount)
+			fmt.Println("Creation date: ", links[i].CreatedAt.Format(time.DateTime))
+
+			if i != len(links)-1 {
+				fmt.Println("")
+			}
 		}
 	}
 }

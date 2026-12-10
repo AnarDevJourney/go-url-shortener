@@ -1,0 +1,23 @@
+[
+  {
+    "Id": 1,
+    "ShortCode": "1",
+    "OriginalUrl": "https://www.yahoo.com/",
+    "CreatedAt": "2026-12-10T17:47:16.165889648+04:00",
+    "VisitCount": 0
+  },
+  {
+    "Id": 2,
+    "ShortCode": "2",
+    "OriginalUrl": "https://www.youtube.com/",
+    "CreatedAt": "2026-12-10T17:47:21.031037369+04:00",
+    "VisitCount": 0
+  },
+  {
+    "Id": 3,
+    "ShortCode": "3",
+    "OriginalUrl": "https://www.google.com/",
+    "CreatedAt": "2026-12-10T17:47:32.077223774+04:00",
+    "VisitCount": 0
+  }
+]
