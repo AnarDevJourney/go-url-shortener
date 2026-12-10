@@ -11,6 +11,7 @@ func main() {
 	shortenPtr := flag.String("shorten", "", "Shorten URL")
 	resolvePtr := flag.String("resolve", "", "Resolve URL")
 	statsPtr := flag.String("stats", "", "Prints code, URL, visit count and creation time")
+	deletePtr := flag.String("delete", "", "Delete URL")
 
 	flag.Parse()
 
@@ -42,5 +43,13 @@ func main() {
 		fmt.Println("Original URL: ", link.OriginalUrl)
 		fmt.Println("Visit count: ", link.VisitCount)
 		fmt.Println("Creation date: ", link.CreatedAt.Format(time.DateTime))
+	}
+
+	if *deletePtr != "" {
+		err := deleteLink(string(*deletePtr))
+		if err != nil {
+			fmt.Println("Error: ", err)
+			os.Exit(1)
+		}
 	}
 }

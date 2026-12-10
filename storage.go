@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"time"
 )
 
@@ -59,7 +60,6 @@ func getLink(shortLink string, increaseVisitCount bool) (Link, error) {
 
 	links, err := loadLinks()
 	if err != nil {
-		fmt.Println("Error loading links: ", err)
 		return Link{}, err
 	}
 
@@ -78,4 +78,31 @@ func getLink(shortLink string, increaseVisitCount bool) (Link, error) {
 	}
 
 	return Link{}, errors.New("Link not found")
+}
+
+func deleteLink(shortLink string) error {
+	id, result := DecodeBase62(shortLink)
+	if !result {
+		return errors.New("Unable to resolve link")
+	}
+
+	links, err := loadLinks()
+	if err != nil {
+		return err
+	}
+
+	for i := 0; i < len(links); i++ {
+		if links[i].Id == id {
+			links = slices.DeleteFunc(links, func(link Link) bool {
+				return link.Id == id
+			})
+			err := saveLinks(links)
+			if err != nil {
+				return err
+			}
+			return nil
+		}
+	}
+
+	return errors.New("Link not found")
 }
